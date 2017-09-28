@@ -1,11 +1,11 @@
 # Value Types
 
-- [Bar Metrics] (Values/bar-metrics)
-- [Bool] (Values/bool)
-- [Color] (Values/color)
-- [Control state] (Values/control-state)
-- [Float](Values/float)
-- [Font] (Values/font)
-- [Image] (Values/image)
-- [ParagraphStyle](Values/paragraph-style)
+- [Bar Metrics] (values-bar-metrics)
+- [Bool] (values-bool)
+- [Color] (values-color)
+- [Control state] (values-control-state)
+- [Float](values-float)
+- [Font] (values-font)
+- [Image] (values-image)
+- [ParagraphStyle](values-paragraph-style)
 

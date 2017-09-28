@@ -47,9 +47,9 @@ Framework supports variables, stored in a separate from style classes files.
 Any file type can be used.  
 Variables must be split into root-level groups using keys:
 
-- `@colors` - [Color](Values/color)
-- `@fonts` - [Font](Values/font)
-- `@numbers` - [Float](Values/float)
+- `@colors` - [Color](values-color)
+- `@fonts` - [Font](values-font)
+- `@numbers` - [Float](values-float)
 
 Variables won't be parsed in cases:
 
@@ -250,7 +250,7 @@ In this example the result backgrounColor value in `class3` is **#ff0000**.
 
 Control state can be specified using `@state` key for any UI element supporting it.
 
-See [Control State](Values/control-state) for details.
+See [Control State](values-control-state) for details.
 
 
 ## Supported style keys & values
