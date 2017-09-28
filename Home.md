@@ -1,97 +1,260 @@
-# How Stylish Works
+# Description
 
-Basic algoritm to apply style class:
+SwiftStylish is a Swift framework for iOS that lets you style UI elements in a convenient way using style files. 
 
-1. Create loader
-2. Create parser
-3. Create repository
-4. Parse data
-5. Apply style
+# Installation
 
-Basic algoritm to parse variables:
-
-1. Create loader
-2. Create parser
-3. Create StyleVariables object
-4. Parse Data
-
-Can be reused:
-
-- repository
-- variables
-
-Created every time for each file:
-	
-- loader
-- parser
-	
-### Create Loader
-Firstly, you need to create a loader. Loader class must conform to `LoaderProtocol`.
-
-
-Loader's initializer requires 2 arguments:
-
-- File name without extension
-- Bundle, where file is located. If passed bundle is nil, `Bundle.main` will be used.
+Stylish can be installed using CocoaPods:
 
 ```
-let loader = JSONLoader(filename: "testIncorrectDataInFile", bundle: Bundle(for: LoaderTests.self))
+pod `SwiftStylish`
 ```
 
-### Create Parser
+## Usage
 
-Pass created loader to Parser's initializer. The loader will be used to process includes. This is the reason why all includes must be the same type.
+Add `import "SwiftStylish"` to where you are going to use the framework.
 
-```
-let parser = try Parser(loader: loader) 
-```
+Frameworks provides you with `SwiftStylisher` wrapper.
 
-###  Create Repository
-
-All parsed style classes are contained in `StyleRepository` object.
-
-Pass bundle that was used to create loader.
+  
+- Apply style class to an element:  
 
 ```
-let repository = StyleRepository(bundle: bundle)
+try SwiftStylisher.default.loadFile(filename: "HomeStyle", bundle: styleFileBundle)
+try SwiftStylisher.default.applyStyle(className: ".nameLabel", forObject: self.usernameLabel)
 ```
 
-### Parse Data
+-  Apply style class with variables:
 
-Supported parse methods:
+	1. Load variables from file and load style file.
+	2. Apply style.
 
-1. Pasrse style classes
+```
+try SwiftStylisher.default.loadVariablesFile(filename: "StyleVariables", bundle: styleFileBundle)
+try SwiftStylisher.default.loadFile(filename: "HomeStyle", bundle: styleFileBundle)
 
-	Style classes will be parsed and stored to `StyleRepository` object.
-	
-	```
-	
-	let loadedRepository = try parser.parse()
-   repository.mergeWith(repository: loadedRepository)
-	```
+try SwiftStylisher.default.applyStyle(className: ".nameLabel", forObject: self.usernameLabel)
 
-2. Parse variables
+```
 
-	Variables will be parsed and stored to `StyleVariables` object.
-	
-	```
-	let variables = StyleVariables()
-	variables = try parser.parse(variables: variables)
-	``` 
+Check [How SwiftStylish Works](how-stylish-works) for information about applying styles .
 
-### Apply Style
 
-1. Find style name in repository.
-	
-	```
-	let styleName = ".fancyButton"
-	let styleClass = compositeRepo.findClass(name: styleName)
-	```
-	
-2. Apply style class to object
 
-	Variables parameter is Optional.
-	
-	```
-	try styleClass.apply(forObject: button, repository: repository, variables: variables)
-	```
+# Variables
+
+Framework supports variables, stored in a separate from style classes files.
+Any file type can be used.  
+Variables must be split into root-level groups using keys:
+
+- `@colors` - [Color](Values/color)
+- `@fonts` - [Font](Values/font)
+- `@numbers` - [Float](Values/float)
+
+Variables won't be parsed in cases:
+
+- Variable's type doesn't match group's type.
+- Parsed with class parser method.
+
+
+Wrong:  
+`title_font` value won't be parsed.
+
+```
+{
+	"_description": "wrong colors",
+    "@colors":{
+        "title_font": { "name": "Arial", "size": 16 },
+    }
+}
+
+```
+
+Right:
+
+```
+{
+    
+    "@colors":{
+        "light_background": "#6ef2d1",
+        "dark_background": "#0e9a8e"
+    },
+    "@fonts":{
+        "title_font": { "name": "Arial", "size": 16 },
+        "selected_cell_font": { "name": "Arial", "size": 12 }
+    },
+    "@numbers":
+    {
+        "label_number_of_lines": 3,
+        "pading": 10,
+        "width": 170
+    }
+}
+
+```
+
+Commentaries and includes of other files are supported.
+
+```
+{
+	"_description": "Blue theme includes.",
+    "@include": ["BlueThemeColors", "BlueThemeFonts", "BlueThemeNumbers"]
+}
+```
+
+# File Loader
+
+To apply styles you first need to load them from a file. The framework provides you with loaders for JSON and Plist files.  
+Loader for another file type can be created by implementing protocol `LoaderProtocol`.
+
+### Supported File Formats
+
+By default, SwiftStylish supports filetypes:
+
+- JSON - `JSONLoader`
+- Plist - `PlistLoader`
+
+You can't refer to or inherit from a file with a different file type.
+Recommended using one file type for a project.
+Style file with different file type is allowed to use if it has no reference to files with another file type.
+
+Example:  
+
+JSON format is used in the project. You want to use PLIST for some screen. This Plist file can't refer to JSON file. A parser will search for a file with a similar type, which is PLIST.
+
+
+# Style Repository
+
+After parser finishes its work, all parsed values are stored in `StyleRepository`.
+
+
+
+### Description
+
+Commentaries can be added using `_description` key. This key doesn't affect anything. You are free to add it everywhere inside JSON body.
+
+```
+{
+    "_description": "this is a description for style file.",
+    "@classes": {
+        "_description": "This is a base rounded button class.",
+        ".roundedButton": {
+        		"_description": "Red background color property.",
+        		"background-color": "#ff0000"
+        }
+    }
+}
+
+```
+
+## System Keys
+
+Supported system keys:
+
+- @classes
+- @preload
+- @state
+- @include
+
+
+### Classes (@classes)
+
+Every style file must contain root element `@classes` with dictionary value.  
+All root classes of the file are the keys in this base dictionary.
+
+```
+{  
+   "_description":"this is a description for style file.",
+   "@classes":{  
+      "_description":"base rounded button style definition.",
+      ".roundedButton":{  
+         "_description":"Red background color property.",
+         "background-color":"#ff0000",
+         ".saveButton":{  
+            "@preload":".roundedButton",
+            "text":"Save"
+         },
+         ".deleteButton":{  
+            "@preload":".roundedButton",
+            "text":"Delete"
+         }
+      },
+      ".tableView":{  
+         "background-color":"#30a9f2",
+         ".header":{  
+            "background-color":"clear"
+         }
+      }
+   }
+}
+
+```
+
+### Class Inheritance(@preload & @include)
+Style classes can be inherited using `@preload` key. Inheritance is supported from a single class and multiple ones.
+
+Syntax:
+
+```
+"@preload": [ String ]
+
+"@preload": String
+```
+Accepts full class path as String or an array of them.
+
+
+Classes from other files can be included using `@include` key.  
+Pass array of filenames with the same type of current style file.
+
+Syntax:
+
+```
+"@include": [ String ]
+```
+
+Attributes from parent style are loaded to the repo and applied first, then other properties from child style are set. 
+
+Example:  
+
+```
+{  
+   "@include":[  
+      "ParserTests1"
+   ],
+   "@classes":{  
+      "_description":"Description for root class.",
+      ".root":{  
+         ".class1":{  
+            "background-color":"#0000ff",
+            "color":"#ff0"
+         },
+         ".class2":{  
+            "@preload":".root.class1",
+            "background-color":"#00ff00"
+         },
+         ".class3":{  
+            "@preload":[  
+               ".root.class1",
+               ".root.class2"
+            ],
+            "background-color":"#ff0000"
+         }
+      }
+   }
+}
+```
+
+In this example the result backgrounColor value in `class3` is **#ff0000**.
+
+### Control state (@state )
+
+Control state can be specified using `@state` key for any UI element supporting it.
+
+See [Control State](Values/control-state) for details.
+
+
+## Supported style keys & values
+
+Check [Supported Keys](tags) for all supported style keys.
+
+Check [Values](values) for all supported value types. 
