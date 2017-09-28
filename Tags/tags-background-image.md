@@ -24,7 +24,7 @@ Accepts image's name in format, supported by [UIImage initializer](https://devel
    - `bar-mertics` - [Bar Metrics value]
    - `image` - [Image value]
 
-2. For `UIButton` and `UITabBar` parameter `background-image` is [Image value](../values-image)
+2. For `UIButton` and `UITabBar` parameter `background-image` is [Image value](values-image)
 2. For `UISegmentedControl` and `UIButton` image is applied for provided control state.
 
 ## Example

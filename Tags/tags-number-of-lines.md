@@ -13,7 +13,7 @@ Setup `numberOfLines` parameter of an element.
 
 ### Parameters
 
-[Float](../values-float) value
+[Float](values-float) value
 
 ### Example
 

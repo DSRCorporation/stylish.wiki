@@ -14,7 +14,7 @@ Setup `isHidden` parameter of an element.
 
 ### Parameters
 
-[Bool](../values-bool) value
+[Bool](values-bool) value
 
 ### Example
 

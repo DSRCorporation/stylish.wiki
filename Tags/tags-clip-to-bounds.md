@@ -13,7 +13,7 @@ Setup `clipsToBounds` and `layer.masksToBounds` parameter of an element.
 
 ### Parameters
 
-[Bool](../values-bool.md) value.
+[Bool](values-bool.md) value.
 
 ### Example
 

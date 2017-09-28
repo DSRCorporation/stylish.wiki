@@ -12,7 +12,7 @@ Setup `user-interaction-enabled` parameter of an element.
 
 ### Parameter
 
-[Bool](../values-bool) value
+[Bool](values-bool) value
 
 ### Example
 

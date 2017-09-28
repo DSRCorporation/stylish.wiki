@@ -11,7 +11,7 @@ Setup the `backgroundColor` of an element.
 
 ### Parameters
 
-[Color](../values-color) value
+[Color](values-color) value
 
 ### Notes
 

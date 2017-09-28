@@ -15,10 +15,10 @@ Setup `cornerRadius` parameter of an element.
 
 Array, consisting of dictionaries with keys:
 
-- `image` - [Image](../values-image)
-- `leftSegmentState` - [Control State](../values-control-state) 
-- `rightSegmentstate` - [Control State](../values-control-state) 
-- `bar-metrics` [Bar metrics](../values-bar-metrics)
+- `image` - [Image](values-image)
+- `leftSegmentState` - [Control State](values-control-state) 
+- `rightSegmentstate` - [Control State](values-control-state) 
+- `bar-metrics` [Bar metrics](values-bar-metrics)
 
 ### Example
 

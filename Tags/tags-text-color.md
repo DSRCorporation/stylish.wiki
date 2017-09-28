@@ -15,7 +15,7 @@ Setup `textColor` parameter of an element.
 
 ### Parameters
 
-[Color](../values-color) value.
+[Color](values-color) value.
 
 ### Notes 
 

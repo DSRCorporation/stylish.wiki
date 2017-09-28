@@ -14,7 +14,7 @@ Setup `barTintColor` parameter of an element.
 
 ### Parameters
 
-[Color](../values-color) value.
+[Color](values-color) value.
 
 ### Example
 

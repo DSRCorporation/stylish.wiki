@@ -12,7 +12,7 @@ Setup `translucent` parameter of an element.
 
 ### Parameter
 
-[Bool](../values-bool)
+[Bool](values-bool)
 
 ### Example
 

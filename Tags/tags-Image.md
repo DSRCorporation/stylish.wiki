@@ -15,7 +15,7 @@ Setup `image` parameter of an element.
 
 ### Parameters
 
-[Image](../values-image) value.
+[Image](values-image) value.
 
 ### Notes 
 

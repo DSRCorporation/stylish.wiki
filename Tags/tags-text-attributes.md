@@ -18,7 +18,7 @@ Setup `textAttributes` parameter of an element.
 Dictionary with optional keys:
 
 - `font` - NSFontAttributeName
-- `paragraph-style` - [Paragraph Style](../values-paragraph-style.md) - NSParagraphStyleAttributeName
+- `paragraph-style` - [Paragraph Style](values-paragraph-style.md) - NSParagraphStyleAttributeName
 - `text-color` - NSForegroundColorAttributeName
 - `background-color` - NSBackgroundColorAttributeName
 - `ligature` - NSLigatureAttributeName
