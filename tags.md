@@ -26,7 +26,7 @@
 - [Shadow](tags-shadow)
 - [Transform](tags-transform)
 
-# Label
+## Label
 - [Number of Lines](tags-number-of-lines)
 
 ## Text
