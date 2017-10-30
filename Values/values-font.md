@@ -8,14 +8,60 @@ Constants to specify metrics to use for appearance.
 
 ### Available parameters
 
- - `name`
- - `size`
+ * `name`
+ * `size`
+ * `weight` - for system font.   
+ 	 
+ 	Supported values:
+ 	* `ultraLight`
+ 	* `thin`
+ 	* `light`
+ 	* `regilar`
+ 	* `medium`
+ 	* `semi-bold`
+ 	* `bold`
+ 	* `heavy`
+ 	* `black`
+ 
+ * `descriptor` - applies UIFontDescriptor parameters.   
+ 
+	Descriptor supports Symbolic Traits:
+	
+	```
+	"descriptor":
+	{
+		"symbolic-traits": [traitBold, traitItalic]
+	}
+	```	
+	Write necessary traits in array. Names are the same as in UIFontDescriptorSymbolicTraits:
+	
+	
+	- `traitBold`
+	- `traitItalic`
+	- `traitExpanded`
+	- `traitVertical`
+	- `traitCondensed`
+	- `traitMonoSpace`
+	- `traitUIOptimized`
+	- `traitLooseLeading`
+	- `traitTightLeading`
+	- `classMask`
+	- `classScripts`
+	- `classClarendonSerifs`
+	- `classTransitionalSerifs`
+	- `classSymbolic`
+	- `classSansSerif`
+	- `classSlabSerifs`
+	- `classOrnamentals`
+	
+ 		 
 
 ### Supported Elements
 
  - UILabel
  - UIButton
  - UITextField
+ - UITextView
 
 ### Example
 
@@ -28,8 +74,12 @@ Constants to specify metrics to use for appearance.
 },
 ".label-with-system-font":{  
    "font":{  
-      "name":"System",
-      "size":12
+      "name":"system",
+      "size":12,
+      "weight": "bold",
+      "descriptor":{
+         "symbolic-traits": ["traitItalic"]
+		}
    }
 }
 ```
@@ -44,3 +94,4 @@ Pair ```"name": "system"``` sets usage of curent system font. Case insensitive.
 
 ### Provider
 `FontProvider`
+
