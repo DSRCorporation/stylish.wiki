@@ -30,7 +30,7 @@ Will apply image named "testImage".
 
 ```
 
-Will apply image with name "send_icon" with red color.
+Will apply image with name "send_icon" with red color. Apply `"rendering-mode" : "always-original"` to avoid tintColor's influence.
 
 ```
 "image": {
