@@ -8,4 +8,7 @@
 - [Font](values-font)
 - [Image](values-image)
 - [ParagraphStyle](values-paragraph-style)
+- [ContentHorizontalAlignment](values-content-horizontal-alignment)
+- [ContentVerticalAlignment](values-content-vertical-alignment)
+
 
