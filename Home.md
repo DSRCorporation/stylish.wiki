@@ -251,7 +251,7 @@ See [Control State](values-control-state) for details.
 
 ## Supported style keys & values
 
-Check [UI Elements With Supported Keys](ui-elements-with-supported-tags) for a list of supported keys for UIKit elements.
+Check [UI Elements With Supported Keys](ui-elements-with-supported-keys) for a list of supported keys for UIKit elements.
 
 Check [Supported Keys](tags) for all supported style keys.
 
