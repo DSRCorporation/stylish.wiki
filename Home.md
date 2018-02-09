@@ -62,7 +62,7 @@ Wrong:
 
 ```
 {
-	"_description": "wrong colors",
+    "_description": "wrong colors",
     "@colors":{
         "title_font": { "name": "Arial", "size": 16 },
     }
@@ -74,7 +74,6 @@ Right:
 
 ```
 {
-    
     "@colors":{
         "light_background": "#6ef2d1",
         "dark_background": "#0e9a8e"
@@ -97,7 +96,7 @@ Commentaries and includes of other files are supported.
 
 ```
 {
-	"_description": "Blue theme includes.",
+    "_description": "Blue theme includes.",
     "@include": ["BlueThemeColors", "BlueThemeFonts", "BlueThemeNumbers"]
 }
 ```
@@ -122,12 +121,9 @@ Example:
 
 JSON format is used in the project. You want to use PLIST for some screen. This Plist file can't refer to JSON file. A parser will search for a file with a similar type, which is PLIST.
 
-
 # Style Repository
 
 After parser finishes its work, all parsed values are stored in `StyleRepository`.
-
-
 
 ### Description
 
@@ -254,6 +250,8 @@ See [Control State](values-control-state) for details.
 
 
 ## Supported style keys & values
+
+Check [UI Elements With Supported Keys](ui-elements-with-supported-tags) for a list of supported keys for UIKit elements.
 
 Check [Supported Keys](tags) for all supported style keys.
 
