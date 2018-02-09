@@ -13,7 +13,7 @@ Setup `verticalAlignment` parameter of an element.
 
 ### Parameters
 
-[ContentVerticalAlignment](values-content-vertical-alignment.md) value.
+[ContentVerticalAlignment](values-content-vertical-alignment) value.
 
 ### Example
 
